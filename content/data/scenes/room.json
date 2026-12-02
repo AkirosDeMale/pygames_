@@ -1,0 +1,23 @@
+
+{
+    "id": "room",
+    "background": null,
+    "spawn": [100, 400],
+    "objects": [
+        {
+            "id": "guard",
+            "name": "Охранник",
+            "type": "npc",
+            "rect": [450, 300, 60, 100],
+            "interaction": "guard_intro",
+            "sprite_path": "ui/fa32/address-book.png"
+        },
+        {
+            "id": "desk",
+            "name": "Стол",
+            "type": "object",
+            "rect": [650, 350, 100, 60],
+            "interaction": "desk_intro"
+        }
+    ]
+}

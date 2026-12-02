@@ -1,0 +1,42 @@
+
+{
+    "guard_intro": {
+        "start": "hello",
+        "nodes": {
+            "hello": {
+                "speaker": "Охранник",
+                "text": "Куда направляешься?",
+                "choices": [
+                    {
+                        "text": "Просто осматриваюсь.",
+                        "next": "answer"
+                    },
+                    {
+                        "text": "Не твоё дело.",
+                        "next": "rude"
+                    }
+                ]
+            },
+            "answer": {
+                "speaker": "Охранник",
+                "text": "Тогда проходи.",
+                "next": null
+            },
+            "rude": {
+                "speaker": "Охранник",
+                "text": "Следи за языком.",
+                "next": null
+            }
+        }
+    },
+    "desk_intro": {
+        "start": "inspect",
+        "nodes": {
+            "inspect": {
+                "speaker": "Осмотр",
+                "text": "На столе лежат какие-то документы.",
+                "next": null
+            }
+        }
+    }
+}
