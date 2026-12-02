@@ -4,7 +4,8 @@ import sys
 from libs_constantas.col import col
 from registers.object_data import goal_rect, TILE_SIZE
 from registers.player_data import player_rect, PLAYER_SIZE, PLAYER_SPEED
-from registers.map import MAP, generate_map
+from registers.map import MAP, generate_map\
+from menus import settings
 
 pygame.init()
 
