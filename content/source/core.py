@@ -4,99 +4,53 @@ import sys
 
 from libs_constantas.col import col
 
+pygame.init()
 
-class Game:
-    def __init__(self):
-        pygame.init()
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+FPS = 60
 
-        self.SCREEN_WIDTH = 800
-        self.SCREEN_HEIGHT = 600
-        self.FPS = 60
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption("Untitled Game")
 
-        self.screen = pygame.display.set_mode(
-            (self.SCREEN_WIDTH, self.SCREEN_HEIGHT)
-        )
+clock = pygame.time.Clock()
+running = True
+paused = False
+delta_time = 0
 
-        pygame.display.set_caption("Untitled Game")
+scene = None
+pause_font = pygame.font.SysFont("consolas", 36, bold=True)
 
-        self.clock = pygame.time.Clock()
-        self.delta_time = 0
+while running:
+    delta_time = clock.tick(FPS) / 1000
 
-        self.running = True
-        self.paused = False
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-        self.scene = None
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                paused = not paused
 
-    def change_scene(self, scene):
-        if self.scene is not None:
-            if hasattr(self.scene, "on_exit"):
-                self.scene.on_exit()
+        if scene is not None and not paused:
+            scene.handle_event(event)
 
-        self.scene = scene
+    if scene is not None and not paused:
+        scene.update(delta_time)
 
-        if hasattr(self.scene, "on_enter"):
-            self.scene.on_enter()
+    screen.fill(col["bg"])
 
-    def handle_events(self):
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                self.quit()
+    if scene is not None:
+        scene.draw(screen)
 
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    self.paused = not self.paused
+    if paused:
+        blackout = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+        blackout.fill((0, 0, 0, 160))
+        screen.blit(blackout, (0, 0))
+        pause_text = pause_font.render("PAUSED", True, (255, 255, 255))
+        pause_rect = pause_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
+        screen.blit(pause_text, pause_rect)
+    pygame.display.flip()
 
-            if self.scene and not self.paused:
-                self.scene.handle_event(event)
-
-    def update(self):
-        if self.scene and not self.paused:
-            self.scene.update(self.delta_time)
-
-    def draw(self):
-        self.screen.fill(col["bg"])
-
-        if self.scene:
-            self.scene.draw(self.screen)
-
-        if self.paused:
-            self.draw_pause()
-
-        pygame.display.flip()
-
-    def draw_pause(self):
-        overlay = pygame.Surface(
-            (self.SCREEN_WIDTH, self.SCREEN_HEIGHT),
-            pygame.SRCALPHA
-        )
-
-        overlay.fill((0, 0, 0, 160))
-        self.screen.blit(overlay, (0, 0))
-
-        font = pygame.font.SysFont("consolas", 36, bold=True)
-        text = font.render("PAUSED", True, (255, 255, 255))
-
-        rect = text.get_rect(
-            center=(self.SCREEN_WIDTH // 2, self.SCREEN_HEIGHT // 2)
-        )
-
-        self.screen.blit(text, rect)
-
-    def run(self):
-        while self.running:
-            self.delta_time = self.clock.tick(self.FPS) / 1000
-
-            self.handle_events()
-            self.update()
-            self.draw()
-
-        self.quit()
-
-    def quit(self):
-        self.running = False
-        pygame.quit()
-
-
-if __name__ == "__main__":
-    game = Game()
-    game.run()
+pygame.quit()
+sys.exit()
