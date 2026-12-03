@@ -10,6 +10,17 @@ from libs_constantas.col import col
 
 pygame.init()
 
+# рофла ради йоу
+pygame.joystick.init()
+
+joysticks = []
+
+for i in range(pygame.joystick.get_count()):
+    joystick = pygame.joystick.Joystick(i)
+    joystick.init()
+    joysticks.append(joystick)
+    print("Controller:", joystick.get_name())
+# люто читал
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60
@@ -63,18 +74,26 @@ while running:
                 else:
                     running = False
 
+        elif event.type == pygame.JOYBUTTONDOWN:
+            if event.button == 0:  # A
+                print("A pressed")
+
+            elif event.button == 1:  # B
+                print("B pressed")
+
+            elif event.button == 7:  # Start
+                print("Start pressed")
+
     if not dialogue_manager.get_current():
         scene.update(dt)
         interaction_manager.update(scene)
 
-    screen.fill(col["bg"])
+    background = pygame.image.load("content/material/bg/bg_01.png")
+    print(background.get_size())
+    background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+    screen.blit(background, (0, 0))
 
     scene.draw(screen)
-
-    player_label = font.render(
-        "PLAYER", True, (255, 255, 255)
-    )
-    screen.blit(player_label, scene.player.rect)
 
     interface.draw_dialogue(screen, dialogue_manager)
 

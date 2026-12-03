@@ -14,12 +14,21 @@ class Player:
 
         if sprite_path:
             path = os.path.join("content/material", sprite_path)
+
             self.sprite = pygame.image.load(path).convert_alpha()
 
-        if self.sprite:
-            self.rect = self.sprite.get_rect(topleft=(x, y))
-        else:
-            self.rect = pygame.Rect(x, y, 32, 64)
+            # Обрезаем прозрачные края
+            bounds = self.sprite.get_bounding_rect()
+
+            if bounds.width > 0 and bounds.height > 0:
+                self.sprite = self.sprite.subsurface(bounds).copy()
+
+            # Масштабируем до размера игрока
+            self.sprite = pygame.transform.scale(
+                self.sprite, (32, 64)
+            )
+
+        self.rect = pygame.Rect(x, y, 32, 64)
 
     def move_to(self, position):
         self.target = position

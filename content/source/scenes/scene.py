@@ -10,6 +10,7 @@ class Scene:
         self.background = background
 
         self.player = Player(*spawn)
+        self.player.sprite = pygame.image.load("content/material/pm.png").convert_alpha()
         self.objects = ObjectRegistry()
 
     def add_object(self, obj):
