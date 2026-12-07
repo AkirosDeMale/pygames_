@@ -88,10 +88,10 @@ while running:
         scene.update(dt)
         interaction_manager.update(scene)
 
-    background = pygame.image.load("content/material/bg/bg_01.png")
-    print(background.get_size())
-    background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
-    screen.blit(background, (0, 0))
+    #background = pygame.image.load(str(scene.background))#pygame.image.load("content/material/bg/bg_01.png")
+    #print(background.get_size())
+    #background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+    #screen.blit(background, (0, 0))
 
     scene.draw(screen)
 

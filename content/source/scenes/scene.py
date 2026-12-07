@@ -7,7 +7,7 @@ from registers.player_data import Player
 class Scene:
     def __init__(self, scene_id, background=None, spawn=(100, 400)):
         self.id = scene_id
-        self.background = background
+        self.background = pygame.image.load(background).convert()
 
         self.player = Player(*spawn)
         self.player.sprite = pygame.image.load("content/material/pm.png").convert_alpha()

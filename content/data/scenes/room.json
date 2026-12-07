@@ -1,12 +1,12 @@
 
 {
     "id": "room",
-    "background": null,
+    "background": "content/material/bg/bg_01.png",
     "spawn": [100, 400],
     "objects": [
         {
             "id": "guard",
-            "name": "Охранник",
+            "name": "Болван",
             "type": "npc",
             "rect": [450, 300, 60, 100],
             "interaction": "guard_intro",
@@ -16,8 +16,9 @@
             "id": "desk",
             "name": "Стол",
             "type": "object",
-            "rect": [650, 350, 100, 60],
-            "interaction": "desk_intro"
+            "rect": [350, 350, 100, 100],
+            "interaction": "desk_intro",
+            "sprite_path": "ui/fa32/file-text.png"
         }
     ]
 }
