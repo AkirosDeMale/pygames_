@@ -4,11 +4,12 @@ import os
 
 
 class GameObject:
-    def __init__(self, object_id, name, position, sprite_path, object_type="object", interaction=None, size=None):
+    def __init__(self, object_id, name, position, sprite_path, object_type="object", interaction=None, size=None, is_collide=False):
         self.id = object_id
         self.name = name
         self.type = object_type
         self.interaction = interaction
+        self.is_collide = is_collide
 
         self.sprite = None
 
