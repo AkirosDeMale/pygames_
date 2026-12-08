@@ -25,6 +25,11 @@ class SceneManager:
         
         
         for item in data.get("objects", []):
+            collide = item.get("is_collide", False)
+
+            if isinstance(collide, str):
+                collide = collide.lower() == "true"
+                
             scene.objects.register(
                 object_id=item["id"],
                 name=item["name"],

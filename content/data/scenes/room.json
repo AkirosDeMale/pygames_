@@ -8,10 +8,10 @@
             "id": "guard",
             "name": "Болван",
             "type": "npc",
-            "rect": [450, 300, 60, 100],
+            "rect": [450, 300, 160, 400],
             "interaction": "guard_intro",
             "sprite_path": "ui/fa32/address-book.png",
-            "is_collide": "False"
+            "is_collide": false
         },
         {
             "id": "desk",
@@ -20,7 +20,7 @@
             "rect": [350, 350, 100, 100],
             "interaction": "desk_intro",
             "sprite_path": "ui/fa32/file-text.png",
-            "is_collide": "True"
+            "is_collide": true
         }
     ]
 }

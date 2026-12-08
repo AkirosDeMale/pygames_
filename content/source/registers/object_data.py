@@ -4,18 +4,27 @@ import os
 
 
 class GameObject:
-    def __init__(self, object_id, name, position, sprite_path, object_type="object", interaction=None, size=None, is_collide=False):
+    def __init__(
+        self,
+        object_id,
+        name,
+        position,
+        sprite_path=None,
+        object_type="object",
+        interaction=None,
+        size=None,
+        is_collide=False
+    ):
         self.id = object_id
         self.name = name
         self.type = object_type
         self.interaction = interaction
-        self.is_collide = is_collide
+        self.is_collide = bool(is_collide)
 
         self.sprite = None
 
         if sprite_path:
             path = os.path.join("content/material", sprite_path)
-
             self.sprite = pygame.image.load(path).convert_alpha()
 
             if size:
@@ -25,6 +34,7 @@ class GameObject:
             self.rect = self.sprite.get_rect(topleft=position)
         else:
             self.rect = pygame.Rect(*position, *(size or (60, 60)))
+
     def draw(self, screen):
         if self.sprite:
             screen.blit(self.sprite, self.rect)
@@ -47,6 +57,12 @@ class ObjectRegistry:
             if obj.rect.collidepoint(position):
                 return obj
         return None
+
+    def get_collidable(self):
+        return [
+            obj for obj in self.objects.values()
+            if obj.is_collide
+        ]
 
     def draw(self, screen):
         for obj in self.objects.values():
