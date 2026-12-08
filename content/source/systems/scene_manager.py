@@ -26,10 +26,7 @@ class SceneManager:
         
         for item in data.get("objects", []):
             collide = item.get("is_collide", False)
-
-            if isinstance(collide, str):
-                collide = collide.lower() == "true"
-                
+            
             scene.objects.register(
                 object_id=item["id"],
                 name=item["name"],
@@ -37,7 +34,8 @@ class SceneManager:
                 sprite_path=item.get("sprite_path"),
                 object_type=item.get("type", "object"),
                 interaction=item.get("interaction"),
-                size=item["rect"][2:4]
+                size=item["rect"][2:4],
+                is_collide=collide
             )
             #scene.add_object(obj)
 

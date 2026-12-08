@@ -10,14 +10,20 @@ class Scene:
         self.background = pygame.image.load(background).convert()
 
         self.player = Player(*spawn)
-        #self.player.sprite = pygame.image.load("content/material/pm.png").convert_alpha()
+        self.player.sprite = pygame.image.load("content/material/pm.png").convert_alpha()
         self.objects = ObjectRegistry()
 
     def add_object(self, obj):
         self.objects.register(obj)
 
     def update(self, dt):
-        self.player.update(dt, self.objects.get_collidable())
+        collidable = self.objects.get_collidable()
+
+        print("Collidable objects:", [
+            obj.name for obj in collidable
+        ])
+
+        self.player.update(dt, collidable)
 
 
     def draw(self, screen):

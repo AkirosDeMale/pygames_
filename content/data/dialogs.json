@@ -4,46 +4,174 @@
         "start": "hello",
         "nodes": {
             "hello": {
-                "speaker": "Болван",
-                "text": "Куда направляешься?",
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Кажется, здесь всё изменилось... Я даже не уверена, что мы в правильном месте.",
                 "choices": [
                     {
-                        "text": "Просто осматриваюсь.",
-                        "next": "answer"
+                        "text": "Что здесь произошло?",
+                        "next": "explain"
                     },
                     {
-                        "text": "Не твоё дело.",
-                        "next": "rude"
-                    },
-                    {
-                        "text": "уйти.",
-                        "next": "quit"
+                        "text": "Ты давно меня ждёшь?",
+                        "next": "waiting"
                     }
                 ]
             },
-            "answer": {
-                "speaker": "Охранник",
-                "text": "Тогда проходи.",
+
+            "explain": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Несколько дней назад здесь ещё кипела жизнь. А теперь посмотри вокруг. Ни людей, ни машин...",
+                "choices": [
+                    {
+                        "text": "Может, все просто разошлись?",
+                        "next": "people"
+                    },
+                    {
+                        "text": "Мне это совсем не нравится.",
+                        "next": "suspicious"
+                    }
+                ]
+            },
+
+            "waiting": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Около получаса. Я уже начала думать, что ты не придёшь.",
+                "choices": [
+                    {
+                        "text": "Извини, задержался.",
+                        "next": "sorry"
+                    },
+                    {
+                        "text": "Ты могла бы позвонить.",
+                        "next": "call"
+                    }
+                ]
+            },
+
+            "people": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Возможно... Но тогда почему здесь остались включённые фонари и открытые двери?",
+                "choices": [
+                    {
+                        "text": "Нужно осмотреть ближайшие здания.",
+                        "next": "investigate"
+                    },
+                    {
+                        "text": "Давай сначала найдём других людей.",
+                        "next": "search"
+                    }
+                ]
+            },
+
+            "suspicious": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Мне тоже. Особенно после того, что я услышала возле старого дома.",
+                "choices": [
+                    {
+                        "text": "Что ты там услышала?",
+                        "next": "sound"
+                    },
+                    {
+                        "text": "Не стоит туда возвращаться.",
+                        "next": "avoid"
+                    }
+                ]
+            },
+
+            "sorry": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Ничего. Главное, что ты всё-таки здесь. Нам нужно многое обсудить.",
+                "choices": [
+                    {
+                        "text": "Я тебя слушаю.",
+                        "next": "investigate"
+                    },
+                    {
+                        "text": "Может, сначала прогуляемся?",
+                        "next": "search"
+                    }
+                ]
+            },
+
+            "call": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Телефон не работал. Связь пропала ещё днём.",
+                "choices": [
+                    {
+                        "text": "Тогда проверим связь позже.",
+                        "next": "investigate"
+                    },
+                    {
+                        "text": "Это становится всё страннее.",
+                        "next": "search"
+                    }
+                ]
+            },
+
+            "sound": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Будто кто-то звал меня по имени. Но когда я обернулась, там никого не было.",
+                "choices": [
+                    {
+                        "text": "Пойдём проверим.",
+                        "next": "investigate"
+                    },
+                    {
+                        "text": "Лучше держаться подальше.",
+                        "next": "avoid"
+                    }
+                ]
+            },
+
+            "avoid": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Наверное, ты прав. Не хочу рисковать без причины.",
+                "choices": [
+                    {
+                        "text": "Поищем кого-нибудь поблизости.",
+                        "next": "search"
+                    },
+                    {
+                        "text": "Осмотрим улицу.",
+                        "next": "investigate"
+                    }
+                ]
+            },
+
+            "investigate": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Хорошо. Давай начнём с ближайшего здания. Только не отходи далеко.",
+                "next": "end_investigate"
+            },
+
+            "search": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Согласна. Возможно, кто-нибудь сможет объяснить, что здесь произошло.",
+                "next": "end_search"
+            },
+
+            "end_investigate": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Тогда идём. Кажется, впереди горит свет...",
                 "next": null
             },
-            "rude": {
-                "speaker": "Охранник",
-                "text": "Следи за языком.",
-                "next": null
-            },
-            "quit": {
-                "speaker": "",
-                "text": "*Вы не решились говорить далее*",
-                "next": null
-            }
-        }
-    },
-    "desk_intro": {
-        "start": "inspect",
-        "nodes": {
-            "inspect": {
-                "speaker": "Осмотр",
-                "text": "На столе лежат какие-то документы.",
+
+            "end_search": {
+                "speaker": "Лина",
+                "sprite": "official_illust_teto_new.png",
+                "text": "Пойдём. Надеюсь, мы найдём хоть кого-нибудь.",
                 "next": null
             }
         }

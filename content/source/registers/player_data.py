@@ -68,7 +68,6 @@ class Player:
             self.y = old_y
             self.rect.y = round(self.y)
 
-        # Если игрок упёрся и по X, и по Y — прекращаем движение
         if self.x == old_x and self.y == old_y:
             self.target = None
 
