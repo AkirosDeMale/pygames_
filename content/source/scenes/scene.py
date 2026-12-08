@@ -18,13 +18,7 @@ class Scene:
 
     def update(self, dt):
         collidable = self.objects.get_collidable()
-
-        print("Collidable objects:", [
-            obj.name for obj in collidable
-        ])
-
         self.player.update(dt, collidable)
-
 
     def draw(self, screen):
         if self.background:
