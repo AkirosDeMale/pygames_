@@ -21,9 +21,9 @@ class Player:
             if bounds.width > 0 and bounds.height > 0:
                 self.sprite = self.sprite.subsurface(bounds).copy()
 
-            self.sprite = pygame.transform.scale(self.sprite, (32, 64))
+            self.sprite = pygame.transform.scale(self.sprite, (142,256))
 
-        self.rect = pygame.Rect(round(x), round(y), 32, 64)
+        self.rect = pygame.Rect(round(x), round(y), 142,256)
 
     def move_to(self, position):
         self.target = position
@@ -73,6 +73,7 @@ class Player:
 
     def draw(self, screen):
         if self.sprite:
-            screen.blit(self.sprite, self.rect)
+            pygame.draw.rect(screen, (255, 0, 0), self.rect, 1)
+            screen.blit(self.sprite, self.rect.topleft)
         else:
             pygame.draw.rect(screen, (50, 180, 255), self.rect)

@@ -1,7 +1,7 @@
 
 {
     "id": "room",
-    "background": "content/material/bg/bg_01.png",
+    "background": "content/material/bg/bg_02.jfif",
     "spawn": [100, 400],
     "objects": [
         {

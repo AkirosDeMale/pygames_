@@ -9,8 +9,7 @@ class Scene:
         self.id = scene_id
         self.background = pygame.image.load(background).convert()
 
-        self.player = Player(*spawn)
-        self.player.sprite = pygame.image.load("content/material/pm.png").convert_alpha()
+        self.player = Player(*spawn,sprite_path="pm.png")
         self.objects = ObjectRegistry()
 
     def add_object(self, obj):
@@ -22,6 +21,7 @@ class Scene:
 
     def draw(self, screen):
         if self.background:
+            self.background = pygame.transform.scale(self.background, screen.get_size())
             screen.blit(self.background, (0, 0))
 
         self.objects.draw(screen)

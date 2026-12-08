@@ -4,7 +4,7 @@ import os
 
 
 class GameCursor:
-    def __init__(self, screen_size, image_path="content/material/ui/512.png"):
+    def __init__(self, screen_size, image_path="content/material/ui/Sight_64x64_007.png"):
         self.x, self.y = pygame.mouse.get_pos()
         self.speed = 750
         self.deadzone = 0.18
@@ -16,6 +16,41 @@ class GameCursor:
             self.image = pygame.image.load(image_path).convert_alpha()
             self.image = pygame.transform.smoothscale(self.image, (32, 32))
 
+        #################################
+        # hard coded mb
+        self.shadow = None
+
+        shadow_path = "content/material/ui/point.png"
+
+        if os.path.exists(shadow_path):
+            self.shadow = pygame.image.load(shadow_path).convert_alpha()
+            self.shadow = pygame.transform.smoothscale(self.shadow, (86, 86))
+
+            self.shadow.fill((0, 0, 0, 255), special_flags=pygame.BLEND_RGBA_MULT)
+        ##################################
+
+
+        self.controller_button = None
+        self.controller_button_pressed = None
+
+        controller_path = "content/material/ui/xinput/buttons/ABXY/button_xbox_digital_a_5.png"
+        pressed_path = "content/material/ui/xinput/buttons/ABXY/button_xbox_digital_a_6.png"
+
+        if os.path.exists(controller_path):
+            self.controller_button = pygame.image.load(controller_path).convert_alpha()
+            self.controller_button = pygame.transform.smoothscale(
+                self.controller_button, (32, 32)
+            )
+
+        if os.path.exists(pressed_path):
+            self.controller_button_pressed = pygame.image.load(pressed_path).convert_alpha()
+            self.controller_button_pressed = pygame.transform.smoothscale(
+                self.controller_button_pressed, (32, 32)
+            )
+
+        self.button_pressed_timer = 0
+        self.button_pressed_duration = 0.25
+
         self.set_screen_size(screen_size)
 
     def set_screen_size(self, screen_size):
@@ -23,6 +58,9 @@ class GameCursor:
         self.x = max(0, min(self.x, self.width))
         self.y = max(0, min(self.y, self.height))
 
+    def press(self):
+        self.button_pressed_timer = self.button_pressed_duration
+        
     @property
     def pos(self):
         return int(self.x), int(self.y)
@@ -47,7 +85,6 @@ class GameCursor:
         if dx != 0 or dy != 0:
             self.using_controller = True
 
-            # Небольшая коррекция скорости около центра стика
             dx = dx * abs(dx)
             dy = dy * abs(dy)
 
@@ -57,23 +94,22 @@ class GameCursor:
         self.x = max(0, min(self.x, self.width - 1))
         self.y = max(0, min(self.y, self.height - 1))
 
+        self.button_pressed_timer = max(0, self.button_pressed_timer - dt)
+
     def draw(self, screen):
+        x, y = self.pos
+
+        if self.using_controller:
+            if self.button_pressed_timer > 0 and self.controller_button_pressed:
+                button = self.controller_button_pressed
+            else:
+                button = self.controller_button
+
+            if button:
+                screen.blit(button, (x + 24, y + 26))
+
+            if self.shadow:
+                screen.blit(self.shadow, (x - 26, y - 26))
+
         if self.image:
-            screen.blit(self.image, self.pos)
-        else:
-            # Запасной курсор, если PNG не найден
-            x, y = self.pos
-            pygame.draw.polygon(
-                screen,
-                (230, 245, 245),
-                [(x, y), (x, y + 20), (x + 6, y + 15),
-                 (x + 11, y + 25), (x + 15, y + 22),
-                 (x + 10, y + 12), (x + 19, y + 12)]
-            )
-            pygame.draw.polygon(
-                screen, (20, 30, 35),
-                [(x, y), (x, y + 20), (x + 6, y + 15),
-                 (x + 11, y + 25), (x + 15, y + 22),
-                 (x + 10, y + 12), (x + 19, y + 12)],
-                1
-            )
+            screen.blit(self.image, (x, y))

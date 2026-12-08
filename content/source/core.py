@@ -19,6 +19,10 @@ SCREEN_HEIGHT = 600
 FPS = 60
 
 pygame.display.set_caption("Untitled Game")
+pygame.mixer.init()
+
+click_sound = pygame.mixer.Sound("content/sound/ui/ui_click.wav")
+click_sound.set_volume(0.5)
 
 clock = pygame.time.Clock()
 font = pygame.font.SysFont("consolas", 24)
@@ -123,7 +127,8 @@ while running:
 
         # Геймпад
         if event.type == pygame.JOYBUTTONDOWN:
-
+            cursor.press()
+            click_sound.play()
             # A — клик
             if event.button == 0:
                 click_at_cursor()
