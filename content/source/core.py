@@ -9,8 +9,6 @@ from ui.m_menu import Interface
 from ui.s_menu import SettingsMenu
 from ui.cursor import GameCursor
 
-from libs_constantas.col import col
-
 pygame.init()
 pygame.joystick.init()
 
@@ -19,25 +17,22 @@ SCREEN_HEIGHT = 600
 FPS = 60
 
 pygame.display.set_caption("Untitled Game")
-pygame.mixer.init()
+
+if not pygame.mixer.get_init():
+    pygame.mixer.init()
 
 click_sound = pygame.mixer.Sound("content/sound/ui/ui_click.wav")
 click_sound.set_volume(0.5)
 
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("consolas", 24)
 
 joysticks = []
 
 for i in range(pygame.joystick.get_count()):
     joystick = pygame.joystick.Joystick(i)
     joystick.init()
-
     joysticks.append(joystick)
-
     print("Controller:", joystick.get_name())
-
-
 
 scene_manager = SceneManager("content/data/scenes")
 dialogue_manager = DialogueManager("content/data/dialogs.json")
@@ -48,127 +43,151 @@ settings_menu = SettingsMenu()
 
 screen = settings_menu.apply_display()
 scene = scene_manager.load("room")
-# GEAY
+
 cursor = GameCursor(screen.get_size())
 pygame.mouse.set_visible(False)
+
+
 def click_at_cursor():
     if settings_menu.opened:
-        down = pygame.event.Event(
-            pygame.MOUSEBUTTONDOWN,
-            {"pos": cursor.pos, "button": 1}
-        )
-        up = pygame.event.Event(
-            pygame.MOUSEBUTTONUP,
-            {"pos": cursor.pos, "button": 1}
-        )
-
+        down = pygame.event.Event(pygame.MOUSEBUTTONDOWN, {"pos": cursor.pos, "button": 1})
         settings_menu.handle_event(down)
-        settings_menu.handle_event(up)
-
     elif dialogue_manager.get_current():
         interface.handle_click(cursor.pos, dialogue_manager)
-
     else:
         interaction_manager.click(scene, cursor.pos)
+
+
+def apply_new_screen(new_screen):
+    global screen
+
+    if new_screen is not None:
+        screen = new_screen
+        cursor.set_screen_size(screen.get_size())
+
 
 running = True
 
 while running:
-
     dt = clock.tick(FPS) / 1000
-    for event in pygame.event.get():
+    active_joystick = joysticks[0] if joysticks else None
 
+    for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
             continue
 
-        # Мышь
         if event.type == pygame.MOUSEMOTION:
             cursor.update_mouse(event.pos)
+            interface.using_controller = False
+            settings_menu.using_controller = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             cursor.update_mouse(event.pos)
+            interface.using_controller = False
+            settings_menu.using_controller = False
 
             if event.button == 1:
                 if settings_menu.opened:
-                    settings_menu.handle_event(event)
+                    apply_new_screen(settings_menu.handle_event(event))
+                elif dialogue_manager.get_current():
+                    interface.handle_click(event.pos, dialogue_manager)
                 else:
-                    click_at_cursor()
+                    interaction_manager.click(scene, event.pos)
 
             continue
 
-        # Настройки
-        if settings_menu.opened:
-            new_screen = settings_menu.handle_event(event)
+        if event.type == pygame.MOUSEBUTTONUP:
+            if settings_menu.opened:
+                settings_menu.handle_event(event)
 
-            if new_screen is not None:
-                screen = new_screen
-                cursor.set_screen_size(screen.get_size())
-
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                settings_menu.opened = False
-
-            continue
-
-        # Клавиатура
         if event.type == pygame.KEYDOWN:
-
             if event.key == pygame.K_F1:
-                settings_menu.opened = True
+                settings_menu.opened = not settings_menu.opened
+                continue
 
-            elif dialogue_manager.get_current():
+            if settings_menu.opened:
+                if event.key == pygame.K_ESCAPE:
+                    settings_menu.opened = False
+                continue
+
+            if dialogue_manager.get_current():
                 if event.key == pygame.K_ESCAPE:
                     dialogue_manager.close()
                 else:
                     interface.handle_key(event.key, dialogue_manager)
-
             elif event.key == pygame.K_ESCAPE:
                 running = False
 
-        # Геймпад
         if event.type == pygame.JOYBUTTONDOWN:
-            cursor.press()
+            click_sound.set_volume(settings_menu.settings["sfx_volume"] * 0.5)
             click_sound.play()
-            # A — клик
+            cursor.press()
+
+            if settings_menu.opened:
+                if event.button == 0:
+                    apply_new_screen(settings_menu.handle_controller_confirm())
+                elif event.button == 1:
+                    settings_menu.opened = False
+                elif event.button == 7:
+                    settings_menu.opened = False
+                continue
+
+            if dialogue_manager.get_current():
+                if event.button == 0:
+                    interface.handle_controller_confirm(dialogue_manager)
+                elif event.button == 1:
+                    dialogue_manager.close()
+                elif event.button == 7:
+                    settings_menu.opened = True
+                continue
+
             if event.button == 0:
                 click_at_cursor()
-
-            # B — закрыть диалог
             elif event.button == 1:
-                if dialogue_manager.get_current():
-                    dialogue_manager.close()
-                elif settings_menu.opened:
-                    settings_menu.opened = False
-
-            # Start — настройки
+                pass
             elif event.button == 7:
-                settings_menu.opened = not settings_menu.opened
+                settings_menu.opened = True
 
-        # Подключение / отключение контроллера
         if event.type == pygame.JOYDEVICEADDED:
             joystick = pygame.joystick.Joystick(event.device_index)
             joystick.init()
             joysticks.append(joystick)
+            print("Controller:", joystick.get_name())
 
         elif event.type == pygame.JOYDEVICEREMOVED:
             joysticks = [
                 joy for joy in joysticks
                 if joy.get_instance_id() != event.instance_id
             ]
-    
+
     if not running:
         break
-    if not settings_menu.opened:
-        if not dialogue_manager.get_current():
-            scene.update(dt)
-            interaction_manager.update(scene)
+
+    active_joystick = joysticks[0] if joysticks else None
+
+    if settings_menu.opened:
+        settings_menu.update_controller(active_joystick, dt)
+    elif dialogue_manager.get_current():
+        interface.update_controller(active_joystick, dt, dialogue_manager)
+    elif active_joystick:
+        cursor.update_controller(active_joystick, dt)
+
+    click_sound.set_volume(settings_menu.settings["sfx_volume"] * 0.5)
+
+    if not settings_menu.opened and not dialogue_manager.get_current():
+        scene.update(dt)
+        interaction_manager.update(scene)
+
     scene.draw(screen)
     interface.draw_dialogue(screen, dialogue_manager)
     settings_menu.draw(screen)
-    
-    active_joystick = joysticks[0] if joysticks else None
-    cursor.update_controller(active_joystick, dt)
-    cursor.draw(screen)
+
+    if not settings_menu.opened:
+        if not dialogue_manager.get_current() or not interface.using_controller:
+            cursor.draw(screen)
+
     pygame.display.flip()
+
 pygame.quit()
 sys.exit()

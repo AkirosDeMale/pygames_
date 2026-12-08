@@ -16,8 +16,81 @@ class Interface:
         self.choice_rects = []
         self.hovered_choice = -1
 
+        self.selected_choice = 0
+        self.using_controller = False
+
+        self.axis_direction = 0
+        self.axis_repeat_timer = 0
+        self.axis_repeat_delay = 0.28
+
         self.sprite_cache = {} # некая оптимизация?
 
+    def move_choice(self, direction, dialogue_manager):
+        node = dialogue_manager.get_current()
+
+        if not node:
+            return
+
+        choices = node.get("choices", [])
+
+        if not choices:
+            return
+
+        self.selected_choice = (
+            self.selected_choice + direction
+        ) % len(choices)
+
+        self.using_controller = True
+
+
+    def update_controller(self, joystick, dt, dialogue_manager):
+        if joystick is None or not joystick.get_init():
+            return
+
+        node = dialogue_manager.get_current()
+
+        if not node:
+            return
+
+        choices = node.get("choices", [])
+
+        if not choices:
+            return
+
+        axis = joystick.get_axis(1)
+
+        if abs(axis) < 0.55:
+            self.axis_direction = 0
+            self.axis_repeat_timer = 0
+            return
+
+        direction = 1 if axis > 0 else -1
+
+        if direction != self.axis_direction:
+            self.axis_direction = direction
+            self.move_choice(direction, dialogue_manager)
+            self.axis_repeat_timer = self.axis_repeat_delay
+        else:
+            self.axis_repeat_timer -= dt
+
+            if self.axis_repeat_timer <= 0:
+                self.move_choice(direction, dialogue_manager)
+                self.axis_repeat_timer = 0.14
+
+
+    def handle_controller_confirm(self, dialogue_manager):
+        node = dialogue_manager.get_current()
+
+        if not node:
+            return
+
+        choices = node.get("choices", [])
+
+        if choices:
+            index = max(0, min(self.selected_choice, len(choices) - 1))
+            dialogue_manager.choose(index)
+        else:
+            dialogue_manager.choose(0)
     def draw_panel(self, screen, rect, alpha=190):
         surface = pygame.Surface(
             (rect.width, rect.height),
@@ -155,29 +228,39 @@ class Interface:
                 choice_height
             )
 
-            hovered = rect.collidepoint(mouse_pos)
+            hovered = (
+                rect.collidepoint(mouse_pos)
+                if not self.using_controller
+                else False
+            )
+
+            selected = (
+                self.selected_choice == i
+                if self.using_controller
+                else hovered
+            )
 
             surface = pygame.Surface(
                 rect.size,
                 pygame.SRCALPHA
             )
 
-            alpha = 205 if hovered else 170
+            alpha = 205 if selected else 170
             surface.fill((5, 8, 12, alpha))
 
-            color = self.selected if hovered else self.white
+            color = self.selected if selected else self.white
 
             pygame.draw.rect(
                 surface,
-                color if hovered else self.border,
+                color if selected else self.border,
                 surface.get_rect(),
-                2 if hovered else 1,
+                2 if selected else 1,
                 border_radius=4
             )
 
             screen.blit(surface, rect.topleft)
 
-            if hovered:
+            if selected:
                 arrow = self.choice_font.render(
                     "▶",
                     True,

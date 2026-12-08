@@ -99,6 +99,9 @@ class GameCursor:
     def draw(self, screen):
         x, y = self.pos
 
+        if self.shadow:
+            screen.blit(self.shadow, (x - 26, y - 26))
+
         if self.using_controller:
             if self.button_pressed_timer > 0 and self.controller_button_pressed:
                 button = self.controller_button_pressed
@@ -108,8 +111,13 @@ class GameCursor:
             if button:
                 screen.blit(button, (x + 24, y + 26))
 
-            if self.shadow:
-                screen.blit(self.shadow, (x - 26, y - 26))
+
+        if self.using_controller:
+            self.image = pygame.image.load("content/material/ui/Sight_64x64_007.png").convert_alpha()
+            self.image = pygame.transform.smoothscale(self.image, (32, 32))
+        else:
+            self.image = pygame.image.load("content/material/ui/cursor.png").convert_alpha()
+            self.image = pygame.transform.smoothscale(self.image, (32, 32))
 
         if self.image:
             screen.blit(self.image, (x, y))
