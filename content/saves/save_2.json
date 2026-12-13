@@ -1,0 +1,17 @@
+{
+    "name": "Сохранение 2",
+    "created": "2026-12-13T22:27:42",
+    "scene": "next_level",
+    "player": {
+        "x": 100.0,
+        "y": 600.0
+    },
+    "inventory": [
+        "match",
+        "knife",
+        "old_key"
+    ],
+    "flags": [
+        "found_lock_note"
+    ]
+}

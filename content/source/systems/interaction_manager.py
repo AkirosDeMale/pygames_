@@ -60,45 +60,71 @@ class InteractionManager:
         if player.target is None:
             self.pending_object = None
 
-            if player.rect.inflate(10, 10).colliderect(obj.rect):
+            if not player.rect.inflate(10, 10).colliderect(obj.rect):
+                return
 
-                if obj.type == "door":
-
-                    # Проверка головоломки с замком
-                    if obj.id == "exit_door":
-
-                        has_match = game_state.has_item("match")
-                        has_knife = game_state.has_item("knife")
-                        has_note = game_state.has_flag("found_lock_note")
-
-                        if not has_match:
-                            self.dialogue_manager.start("door_need_match")
-                            return
-
-                        if not has_knife:
-                            self.dialogue_manager.start("door_need_knife")
-                            return
-
-                        if not has_note:
-                            self.dialogue_manager.start("door_need_note")
-                            return
-
-                        # Все условия выполнены — переход
-                        if obj.target_scene:
-                            self.scene_manager.load(obj.target_scene)
-
-                        return
-
-                    # Обычная проверка required_item для остальных дверей
-                    if obj.required_item:
-                        if not game_state.has_item(obj.required_item):
-                            self.dialogue_manager.start("door_locked")
-                            return
-
-                    if obj.target_scene:
-                        self.scene_manager.load(obj.target_scene)
-
+            if obj.id == "exit_door":
+                if not game_state.has_item("match"):
+                    self.dialogue_manager.start("door_need_match")
                     return
 
-                if obj.interaction:
-                    self.dialogue_manager.start(obj.interaction)
+                if not game_state.has_item("knife"):
+                    self.dialogue_manager.start("door_need_knife")
+                    return
+
+                if not game_state.has_flag("found_lock_note"):
+                    self.dialogue_manager.start("door_need_note")
+                    return
+
+                if obj.target_scene:
+                    self.scene_manager.load(obj.target_scene)
+
+                return
+
+            if obj.id == "maintenance_exit":
+                if not game_state.has_flag("power_restored"):
+                    self.dialogue_manager.start("maintenance_exit_locked")
+                    return
+
+                if obj.target_scene:
+                    self.scene_manager.load(obj.target_scene)
+
+                return
+
+            if obj.id == "power_panel":
+                if not game_state.has_flag("read_maintenance_note"):
+                    self.dialogue_manager.start("maintenance_exit_locked")
+                    return
+
+                if not game_state.has_flag("cable_repaired"):
+                    self.dialogue_manager.start("damaged_cable")
+                    return
+
+                if not game_state.has_item("fuse"):
+                    self.dialogue_manager.start("maintenance_toolbox")
+                    return
+
+                self.dialogue_manager.start("power_panel")
+                return
+
+            if obj.id == "damaged_cable":
+                if not game_state.has_item("insulating_tape"):
+                    self.dialogue_manager.start("maintenance_toolbox")
+                    return
+
+                self.dialogue_manager.start("damaged_cable")
+                return
+
+            if obj.type == "door":
+                if obj.required_item:
+                    if not game_state.has_item(obj.required_item):
+                        self.dialogue_manager.start("door_locked")
+                        return
+
+                if obj.target_scene:
+                    self.scene_manager.load(obj.target_scene)
+
+                return
+
+            if obj.interaction:
+                self.dialogue_manager.start(obj.interaction)

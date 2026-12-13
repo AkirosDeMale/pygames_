@@ -4,12 +4,60 @@
     "background": "content/material/bg/bg_01.jpeg",
     "spawn": [100, 600],
     "objects": [
+        
         {
-            "id": "exit_door_last",
-            "name": "Выход",
+            "id": "wallblock",
+            "name": "т",
             "type": "object",
-            "rect": [150, 120, 240, 450],
+            "rect": [0, 0, 10000, 350],
+            "sprite_path": "empty.png",
+            "interaction": "",
+            "is_collide": true
+        },
+
+        {
+            "id": "maintenance_toolbox",
+            "name": "Ящик с инструментами",
+            "type": "object",
+            "rect": [350, 500, 130, 80],
+            "sprite_path": "toolbox.png",
+            "interaction": "maintenance_toolbox",
+            "is_collide": false
+        },
+        {
+            "id": "maintenance_note",
+            "name": "Записка электрика",
+            "type": "object",
+            "rect": [650, 350, 100, 100],
+            "sprite_path": "ui/fa32/file-text.png",
+            "interaction": "maintenance_note",
+            "is_collide": false
+        },
+        {
+            "id": "damaged_cable",
+            "name": "Повреждённый провод",
+            "type": "object",
+            "rect": [900, 500, 130, 80],
+            "sprite_path": "toolbox.png",
+            "interaction": "damaged_cable",
+            "is_collide": false
+        },
+        {
+            "id": "power_panel",
+            "name": "Распределительный щит",
+            "type": "object",
+            "rect": [1350, 350, 100, 150],
+            "sprite_path": "electric_handler.png",
+            "interaction": "power_panel",
+            "is_collide": false
+        },
+        {
+            "id": "maintenance_exit",
+            "name": "Выход",
+            "type": "door",
+            "rect": [1450, 200, 180, 350],
             "sprite_path": "door_01.png",
+            "target_scene": "freedom",
             "is_collide": true
         }
     ]

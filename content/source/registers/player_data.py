@@ -1,6 +1,6 @@
 
 import pygame
-import os
+import math
 
 
 class Player:
@@ -10,20 +10,24 @@ class Player:
         self.speed = speed
         self.target = None
 
-        self.sprite = None
+        self.width = 90
+        self.height = 160
 
-        if sprite_path:
-            path = os.path.join("content/material", sprite_path)
-            self.sprite = pygame.image.load(path).convert_alpha()
+        self.rect = pygame.Rect(
+            round(x),
+            round(y),
+            self.width,
+            self.height
+        )
 
-            bounds = self.sprite.get_bounding_rect()
+        self.animation_time = 0
+        self.animation_frame = 0
+        self.step_interval = 0.12
 
-            if bounds.width > 0 and bounds.height > 0:
-                self.sprite = self.sprite.subsurface(bounds).copy()
+        self.walking = False
+        self.direction = 1
 
-            self.sprite = pygame.transform.scale(self.sprite, (142,256))
-
-        self.rect = pygame.Rect(round(x), round(y), 142,256)
+        self.color = (5, 5, 7)
 
     def move_to(self, position):
         self.target = position
@@ -35,16 +39,22 @@ class Player:
         )
 
     def update(self, dt, objects=()):
+        self.walking = False
+
         if self.target is None:
+            self.animation_frame = 0
+            self.animation_time = 0
             return
 
         dx = self.target[0] - self.x
         dy = self.target[1] - self.y
 
-        distance = (dx * dx + dy * dy) ** 0.5
+        distance = math.hypot(dx, dy)
 
         if distance <= 3:
             self.target = None
+            self.animation_frame = 0
+            self.animation_time = 0
             return
 
         step = min(self.speed * dt, distance)
@@ -53,6 +63,8 @@ class Player:
         move_y = dy / distance * step
 
         old_x = self.x
+        old_y = self.y
+
         self.x += move_x
         self.rect.x = round(self.x)
 
@@ -60,7 +72,6 @@ class Player:
             self.x = old_x
             self.rect.x = round(self.x)
 
-        old_y = self.y
         self.y += move_y
         self.rect.y = round(self.y)
 
@@ -68,11 +79,86 @@ class Player:
             self.y = old_y
             self.rect.y = round(self.y)
 
-        if self.x == old_x and self.y == old_y:
+        moved = self.x != old_x or self.y != old_y
+
+        if moved:
+            self.walking = True
+            self.animation_time += dt
+
+            while self.animation_time >= self.step_interval:
+                self.animation_time -= self.step_interval
+                self.animation_frame = 1 - self.animation_frame
+        else:
             self.target = None
+            self.animation_frame = 0
+            self.animation_time = 0
 
     def draw(self, screen):
-        if self.sprite:
-            screen.blit(self.sprite, self.rect.topleft)
+        x = self.rect.centerx
+        y = self.rect.top
+
+        if self.walking:
+            step = 9 if self.animation_frame == 1 else -9
         else:
-            pygame.draw.rect(screen, (50, 180, 255), self.rect)
+            step = 0
+
+        def rect(px, py, w, h):
+            return pygame.Rect(
+                int(x + px),
+                int(y + py),
+                int(w),
+                int(h)
+            )
+
+        # Голова
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(-18, 0, 36, 36)
+        )
+
+        # Тело
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(-24, 38, 48, 60)
+        )
+
+        # Руки
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(-36, 40 + step, 12, 52)
+        )
+
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(24, 40 - step, 12, 52)
+        )
+
+        # Ноги
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(-18, 98, 16, 48 + step)
+        )
+
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(2, 98, 16, 48 - step)
+        )
+
+        # Ступни
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(-22, 144 + step, 22, 12)
+        )
+
+        pygame.draw.rect(
+            screen,
+            self.color,
+            rect(2, 144 - step, 22, 12)
+        )

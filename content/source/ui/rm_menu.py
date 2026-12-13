@@ -591,46 +591,8 @@ class MainMenu:
         settings.resolution_buttons = []
         self.settings_controls = []
 
-        # Музыка
 
-        music_rect = pygame.Rect(
-            content.x + 35,
-            content.y + 115,
-            min(420, content.width - 120),
-            12
-        )
-
-        self.draw_slider(
-            screen,
-            "Громкость музыки",
-            settings.settings["music_volume"],
-            music_rect,
-            settings.selected_index == 0 and self.using_controller
-        )
-
-        settings.volume_rects["music_volume"] = music_rect
-        self.settings_controls.append(music_rect)
-
-        sfx_rect = pygame.Rect(
-            content.x + 35,
-            content.y + 215,
-            min(420, content.width - 120),
-            12
-        )
-
-        self.draw_slider(
-            screen,
-            "Громкость эффектов",
-            settings.settings["sfx_volume"],
-            sfx_rect,
-            settings.selected_index == 1 and self.using_controller
-        )
-
-        settings.volume_rects["sfx_volume"] = sfx_rect
-        self.settings_controls.append(sfx_rect)
-
-
-        resolution_y = content.y + 315
+        resolution_y = content.y + 75
 
         self.draw_text(
             screen,

@@ -1,0 +1,26 @@
+
+{
+    "id": "freedom",
+    "background": "content/material/bg/bg_03.png",
+    "spawn": [100, 600],
+    "objects": [
+        {
+            "id": "wallblock",
+            "name": "т",
+            "type": "object",
+            "rect": [0, 0, 10000, 350],
+            "sprite_path": "empty.png",
+            "interaction": "",
+            "is_collide": true
+        },
+        {
+            "id": "freedom_ending_object",
+            "name": "Выход наружу",
+            "type": "object",
+            "rect": [650, 450, 200, 200],
+            "sprite_path": "door_01.png",
+            "interaction": "freedom_ending",
+            "is_collide": false
+        }
+    ]
+}

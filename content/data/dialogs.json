@@ -183,5 +183,204 @@
                 "next": null
             }
         }
+    },
+    "maintenance_toolbox": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Ящик с инструментами",
+                "sprite": "toolbox.png",
+                "text": "Внутри лежат инструменты и несколько деталей. Среди них можно найти предохранитель и изоленту.",
+                "choices": [
+                    {
+                        "text": "Забрать предохранитель и изоленту",
+                        "next": "taken",
+                        "give_items": ["fuse", "insulating_tape"]
+                    },
+                    {
+                        "text": "Закрыть ящик",
+                        "next": null
+                    }
+                ]
+            },
+            "taken": {
+                "speaker": "Ящик с инструментами",
+                "sprite": "toolbox.png",
+                "text": "Ты забрал необходимые детали.",
+                "next": null
+            }
+        }
+    },
+
+    "maintenance_note": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Записка",
+                "sprite": "locker.png",
+                "text": "Если питание снова отключилось, проверь повреждённый провод возле щита. Его можно временно восстановить изолентой. После этого установи новый предохранитель. Только тогда дверь снова заработает.",
+                "choices": [
+                    {
+                        "text": "Запомнить инструкцию",
+                        "next": null,
+                        "set_flags": ["read_maintenance_note"]
+                    }
+                ]
+            }
+        }
+    },
+
+    "damaged_cable": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Провод",
+                "sprite": "locker.png",
+                "text": "Изоляция повреждена. Видны оголённые участки провода.",
+                "choices": [
+                    {
+                        "text": "Попробовать восстановить провод",
+                        "next": "repair"
+                    },
+                    {
+                        "text": "Отойти",
+                        "next": null
+                    }
+                ]
+            },
+            "repair": {
+                "speaker": "Провод",
+                "sprite": "locker.png",
+                "text": "Ты осмотрел повреждение. Для ремонта понадобится изолента.",
+                "variants": [
+                    {
+                        "if_items": ["insulating_tape"],
+                        "text": "Изоленты хватит, чтобы временно восстановить провод."
+                    }
+                ],
+                "choices": [
+                    {
+                        "text": "Использовать изоленту",
+                        "next": "success",
+                        "remove_items": ["insulating_tape"],
+                        "set_flags": ["cable_repaired"],
+                        "if_items": ["insulating_tape"]
+                    },
+                    {
+                        "text": "Вернуться",
+                        "next": null
+                    }
+                ]
+            },
+            "success": {
+                "speaker": "Провод",
+                "sprite": "locker.png",
+                "text": "Провод восстановлен. Теперь можно проверить распределительный щит.",
+                "next": null
+            }
+        }
+    },
+
+    "power_panel": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Распределительный щит",
+                "sprite": "electric_handler.png",
+                "text": "Щит управления питанием. Один из предохранителей отсутствует.",
+                "choices": [
+                    {
+                        "text": "Осмотреть щит",
+                        "next": "inspect"
+                    },
+                    {
+                        "text": "Отойти",
+                        "next": null
+                    }
+                ]
+            },
+            "inspect": {
+                "speaker": "Распределительный щит",
+                "sprite": "electric_handler.png",
+                "text": "Для восстановления питания нужно отремонтировать провод и установить предохранитель.",
+                "variants": [
+                    {
+                        "if_flags": ["cable_repaired"],
+                        "text": "Провод восстановлен. Осталось установить предохранитель."
+                    },
+                    {
+                        "if_items": ["fuse"],
+                        "text": "У тебя есть запасной предохранитель."
+                    },
+                    {
+                        "if_flags": ["cable_repaired"],
+                        "if_items": ["fuse"],
+                        "text": "Провод восстановлен, предохранитель найден. Можно восстановить питание."
+                    }
+                ],
+                "choices": [
+                    {
+                        "text": "Установить предохранитель и включить питание",
+                        "next": "success",
+                        "remove_items": ["fuse"],
+                        "set_flags": ["power_restored"],
+                        "if_items": ["fuse"],
+                        "if_flags": ["cable_repaired", "read_maintenance_note"]
+                    },
+                    {
+                        "text": "Отойти",
+                        "next": null
+                    }
+                ]
+            },
+            "success": {
+                "speaker": "Распределительный щит",
+                "sprite": "electric_handler.png",
+                "text": "Предохранитель установлен. Питание восстановлено. Где-то впереди послышался звук открывающегося замка.",
+                "next": null
+            }
+        }
+    },
+
+    "maintenance_exit_locked": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Дверь",
+                "sprite": "door_01.png",
+                "text": "Электронный замок не работает. Похоже, в помещении отключено питание.",
+                "next": null
+            }
+        }
+    },
+
+    "freedom_ending": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Вы",
+                "sprite": "door_01.png",
+                "text": "Дверь открыта. Впереди виден дневной свет. После всего пережитого трудно поверить, что это действительно конец.",
+                "next": "outside"
+            },
+            "outside": {
+                "speaker": "Вы",
+                "sprite": "door_01.png",
+                "text": "Свежий воздух. Небо. Свобода...",
+                "choices": [
+                    {
+                        "text": "Выйти наружу",
+                        "next": "end",
+                        "set_flags": ["game_completed"]
+                    }
+                ]
+            },
+            "end": {
+                "speaker": "Система",
+                "sprite": "door_01.png",
+                "text": "ИСТОРИЯ ЗАВЕРШЕНА. СПАСИБО ЗА ИГРУ.",
+                "next": null
+            }
+        }
     }
 }
