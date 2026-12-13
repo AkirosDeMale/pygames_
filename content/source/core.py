@@ -5,6 +5,9 @@ import sys
 from systems.scene_manager import SceneManager
 from systems.dialogue_manager import DialogueManager
 from systems.interaction_manager import InteractionManager
+from systems.game_state import game_state
+from systems.save_manager import SaveManager
+from ui.rm_menu import MainMenu
 from ui.m_menu import Interface
 from ui.s_menu import SettingsMenu
 from ui.cursor import GameCursor
@@ -41,18 +44,91 @@ interaction_manager = InteractionManager(dialogue_manager, scene_manager)#Intera
 interface = Interface()
 settings_menu = SettingsMenu()
 
+save_manager = SaveManager()
+main_menu = MainMenu(save_manager)
+
 screen = settings_menu.apply_display()
-scene = scene_manager.load("next_level")
+scene = None
 
 cursor = GameCursor(screen.get_size())
-pygame.mouse.set_visible(False)
-
 PIXEL_SCALE = 3
 
 render_surface = pygame.Surface(
     (screen.get_width() // PIXEL_SCALE,
      screen.get_height() // PIXEL_SCALE)
 )
+def start_new_game():
+    global scene
+
+    game_state.inventory.clear()
+    game_state.flags.clear()
+
+    scene = scene_manager.load("room")
+    main_menu.opened = False
+    main_menu.page = "main"
+
+
+def load_game(filename):
+    global scene
+
+    data = save_manager.load_save(filename)
+
+    if not data:
+        print("Не удалось загрузить сохранение.")
+        return
+
+    game_state.inventory = set(data.get("inventory", []))
+    game_state.flags = set(data.get("flags", []))
+
+    scene = scene_manager.load(data["scene"])
+
+    player_data = data.get("player", {})
+
+    scene.player.x = float(player_data.get("x", scene.player.x))
+    scene.player.y = float(player_data.get("y", scene.player.y))
+
+    scene.player.rect.topleft = (
+        round(scene.player.x),
+        round(scene.player.y)
+    )
+
+    scene.player.target = None
+
+    main_menu.opened = False
+    main_menu.page = "main"
+
+
+def handle_main_menu_action(action):
+    global running
+
+    if action is None:
+        return
+
+    if action == "new_game":
+        start_new_game()
+
+    elif action == "continue":
+        saves = save_manager.get_saves()
+
+        if saves:
+            load_game(saves[0]["filename"])
+        else:
+            start_new_game()
+
+    elif action == "load_menu":
+        main_menu.page = "saves"
+        main_menu.selected_index = 0
+        main_menu.scroll = 0
+
+    elif isinstance(action, tuple) and action[0] == "load":
+        load_game(action[1])
+
+    elif action == "settings":
+        main_menu.opened = False
+        settings_menu.opened = True
+
+    elif action == "quit":
+        running = False
 
 def click_at_cursor():
     if settings_menu.opened:
@@ -78,7 +154,8 @@ while running:
     dt = clock.tick(FPS) / 1000
     active_joystick = joysticks[0] if joysticks else None
 
-    interaction_manager.update(scene)
+    if scene is not None and not main_menu.opened:
+        interaction_manager.update(scene)
 
     if scene_manager.current_scene is not scene:
         scene = scene_manager.current_scene
@@ -99,27 +176,54 @@ while running:
             settings_menu.using_controller = False
 
             if event.button == 1:
-                if settings_menu.opened:
+                if main_menu.opened:
+                    action = main_menu.handle_event(event)
+                    handle_main_menu_action(action)
+
+                elif settings_menu.opened:
                     apply_new_screen(settings_menu.handle_event(event))
+
                 elif dialogue_manager.get_current():
                     interface.handle_click(event.pos, dialogue_manager)
+
                 else:
                     interaction_manager.click(scene, event.pos)
 
             continue
-
         if event.type == pygame.MOUSEBUTTONUP:
             if settings_menu.opened:
                 settings_menu.handle_event(event)
 
         if event.type == pygame.KEYDOWN:
+            
+            if event.key == pygame.K_ESCAPE and not dialogue_manager.get_current() and not settings_menu.opened:
+                main_menu.opened = True
+                main_menu.page = "main"
+                main_menu.selected_index = 0
+                continue
+
+            if main_menu.opened:
+                handle_main_menu_action(main_menu.handle_event(event))
+                continue
+
+            if event.key == pygame.K_F5 and scene is not None:
+                filename = save_manager.create_save(
+                    scene,
+                    game_state
+                )
+                print(f"Игра сохранена: {filename}")
+                continue
             if event.key == pygame.K_F1:
                 settings_menu.opened = not settings_menu.opened
                 continue
 
             if settings_menu.opened:
-                if event.key == pygame.K_ESCAPE:
+                if event.key in (pygame.K_ESCAPE, pygame.K_F1):
                     settings_menu.opened = False
+
+                    if scene is None:
+                        main_menu.opened = True
+
                 continue
 
             if dialogue_manager.get_current():
@@ -134,6 +238,18 @@ while running:
             click_sound.set_volume(settings_menu.settings["sfx_volume"] * 0.5)
             click_sound.play()
             cursor.press()
+
+            if main_menu.opened:
+                if event.button == 0:
+                    handle_main_menu_action(
+                        main_menu.handle_controller_confirm()
+                    )
+                elif event.button in (1, 7):
+                    if main_menu.page == "saves":
+                        main_menu.page = "main"
+                        main_menu.selected_index = 0
+
+                continue
 
             if settings_menu.opened:
                 if event.button == 0:
@@ -177,24 +293,35 @@ while running:
 
     active_joystick = joysticks[0] if joysticks else None
 
-    if settings_menu.opened:
+    if main_menu.opened:
+        main_menu.update_controller(active_joystick, dt)
+
+    elif settings_menu.opened:
         settings_menu.update_controller(active_joystick, dt)
+
     elif dialogue_manager.get_current():
         interface.update_controller(active_joystick, dt, dialogue_manager)
+
     elif active_joystick:
         cursor.update_controller(active_joystick, dt)
 
     click_sound.set_volume(settings_menu.settings["sfx_volume"] * 0.5)
 
-    if not settings_menu.opened and not dialogue_manager.get_current():
+    if (not main_menu.opened and not settings_menu.opened and not dialogue_manager.get_current() and scene is not None):
         scene.update(dt)
         interaction_manager.update(scene)
 
-    scene.draw(screen)
-    interface.draw_dialogue(screen, dialogue_manager)
-    settings_menu.draw(screen)
+    if main_menu.opened:
+        main_menu.draw(screen)
 
-    if not settings_menu.opened:
+    else:
+        if scene is not None:
+            scene.draw(screen)
+
+        interface.draw_dialogue(screen, dialogue_manager)
+        settings_menu.draw(screen)
+
+    if not settings_menu.opened and not main_menu.opened:
         if not dialogue_manager.get_current() or not interface.using_controller:
             cursor.draw(screen)
 
@@ -219,7 +346,16 @@ while running:
 
     screen.blit(pixel_overlay, (0, 0))
     pygame.display.flip()
-    pygame.display.flip()
+
+    if not settings_menu.opened:
+        if main_menu.opened:
+            pygame.mouse.set_visible(True)
+        else:
+            pygame.mouse.set_visible(False)
+
+            if not dialogue_manager.get_current() or not interface.using_controller:
+                cursor.draw(screen)
+
 
 pygame.quit()
 sys.exit()

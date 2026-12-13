@@ -201,7 +201,7 @@ class Interface:
         choices = node.get("choices", [])
 
         if not choices:
-            self.draw_controls(screen, width, height)
+            #self.draw_controls(screen, width, height)
             return
 
         choice_width = min(750, width - 100)
@@ -262,7 +262,7 @@ class Interface:
 
             if selected:
                 arrow = self.choice_font.render(
-                    "▶",
+                    "-",
                     True,
                     self.white
                 )
@@ -286,24 +286,6 @@ class Interface:
             )
 
             self.choice_rects.append(rect)
-
-        self.draw_controls(screen, width, height)
-
-    def draw_controls(self, screen, width, height):
-        labels = ["▶  Авто", "▤  Журнал", "≫  Пропустить", "☰  Меню"]
-
-        x = width - 460
-        y = height - 43
-
-        for label in labels:
-            rendered = self.small_font.render(
-                label,
-                True,
-                (190, 195, 205)
-            )
-
-            screen.blit(rendered, (x, y))
-            x += rendered.get_width() + 25
 
     def draw_speaker(self, screen, node, panel):
         sprite_path = node.get("sprite")

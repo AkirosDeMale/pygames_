@@ -1,0 +1,15 @@
+{
+    "name": "Сохранение 1",
+    "created": "2026-12-13T19:45:39",
+    "scene": "room",
+    "player": {
+        "x": 955.0,
+        "y": 334.0
+    },
+    "inventory": [
+        "match",
+        "old_key",
+        "knife"
+    ],
+    "flags": []
+}
