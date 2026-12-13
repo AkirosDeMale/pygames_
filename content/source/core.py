@@ -42,11 +42,17 @@ interface = Interface()
 settings_menu = SettingsMenu()
 
 screen = settings_menu.apply_display()
-scene = scene_manager.load("room")
+scene = scene_manager.load("next_level")
 
 cursor = GameCursor(screen.get_size())
 pygame.mouse.set_visible(False)
 
+PIXEL_SCALE = 3
+
+render_surface = pygame.Surface(
+    (screen.get_width() // PIXEL_SCALE,
+     screen.get_height() // PIXEL_SCALE)
+)
 
 def click_at_cursor():
     if settings_menu.opened:
@@ -192,6 +198,27 @@ while running:
         if not dialogue_manager.get_current() or not interface.using_controller:
             cursor.draw(screen)
 
+    if not hasattr(core := sys.modules[__name__], "pixel_overlay"):
+        pixel_overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+
+        for x in range(0, screen.get_width(), 3):
+            pygame.draw.line(
+                pixel_overlay,
+                (0, 0, 0, 20),
+                (x, 0),
+                (x, screen.get_height())
+            )
+
+        for y in range(0, screen.get_height(), 3):
+            pygame.draw.line(
+                pixel_overlay,
+                (0, 0, 0, 20),
+                (0, y),
+                (screen.get_width(), y)
+            )
+
+    screen.blit(pixel_overlay, (0, 0))
+    pygame.display.flip()
     pygame.display.flip()
 
 pygame.quit()

@@ -1,8 +1,16 @@
 
 {
     "id": "next_level",
-    "background": "content/material/bg/bg_02.jfif",
-    "spawn": [100, 400],
+    "background": "content/material/bg/bg_01.jpeg",
+    "spawn": [100, 600],
     "objects": [
+        {
+            "id": "exit_door_last",
+            "name": "Выход",
+            "type": "object",
+            "rect": [150, 120, 240, 450],
+            "sprite_path": "door_01.png",
+            "is_collide": true
+        }
     ]
 }

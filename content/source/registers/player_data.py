@@ -73,7 +73,6 @@ class Player:
 
     def draw(self, screen):
         if self.sprite:
-            pygame.draw.rect(screen, (255, 0, 0), self.rect, 1)
             screen.blit(self.sprite, self.rect.topleft)
         else:
             pygame.draw.rect(screen, (50, 180, 255), self.rect)

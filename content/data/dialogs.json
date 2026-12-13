@@ -1,185 +1,186 @@
 
 {
-    "guard_intro": {
+    "locker_intract_lvl1": {
         "start": "hello",
         "nodes": {
             "hello": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Кажется, здесь всё изменилось... Я даже не уверена, что мы в правильном месте.",
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Что здесь произошло?",
-                        "next": "explain"
+                        "text": "Открыть ячейку №1",
+                        "next": "open1"
                     },
                     {
-                        "text": "Ты давно меня ждёшь?",
-                        "next": "waiting"
+                        "text": "Открыть ячейку №2",
+                        "next": "open2"
+                    },
+                    {
+                        "text": "Открыть ячейку №3",
+                        "next": "open3"
+                    },
+                    {
+                        "text": "Открыть ячейку №4",
+                        "next": "open4"
                     }
                 ]
             },
 
-            "explain": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Несколько дней назад здесь ещё кипела жизнь. А теперь посмотри вокруг. Ни людей, ни машин...",
+            "open1": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "Внутри лежит одна спичка. Она немного помятая, но всё ещё пригодна для использования.",
+                "next": "take_match"
+            },
+            "take_match": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Может, все просто разошлись?",
-                        "next": "people"
+                        "text": "Забрать спичку",
+                        "next": "hello",
+                        "give_items": ["match"]
                     },
                     {
-                        "text": "Мне это совсем не нравится.",
-                        "next": "suspicious"
+                        "text": "Оставить спичку",
+                        "next": "hello"
                     }
                 ]
             },
 
-            "waiting": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Около получаса. Я уже начала думать, что ты не придёшь.",
+            "open2": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "Внутри лежит небольшой нож. Лезвие немного затупилось, но он всё ещё может пригодиться.",
+                "next": "take_knife"
+            },
+            "take_knife": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Извини, задержался.",
-                        "next": "sorry"
+                        "text": "Забрать нож",
+                        "next": "hello",
+                        "give_items": ["knife"]
                     },
                     {
-                        "text": "Ты могла бы позвонить.",
-                        "next": "call"
+                        "text": "Оставить нож",
+                        "next": "hello"
                     }
                 ]
             },
 
-            "people": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Возможно... Но тогда почему здесь остались включённые фонари и открытые двери?",
+            "open3": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "В ячейке лежит старый ключ. Возможно, он подходит к какой-нибудь двери.",
+                "next": "take_key"
+            },
+            "take_key": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Нужно осмотреть ближайшие здания.",
-                        "next": "investigate"
+                        "text": "Забрать ключ",
+                        "next": "hello",
+                        "give_items": ["old_key"]
                     },
                     {
-                        "text": "Давай сначала найдём других людей.",
-                        "next": "search"
+                        "text": "Оставить ключ",
+                        "next": "hello"
                     }
                 ]
             },
 
-            "suspicious": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Мне тоже. Особенно после того, что я услышала возле старого дома.",
+            "open4": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "В углу ячейки лежит мёртвая крыса. Под её телом виднеется небольшой кусок бумаги.",
+                "next": "rat_note"
+            },
+            "rat_note": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Что ты там услышала?",
-                        "next": "sound"
+                        "text": "Осмотреть записку",
+                        "next": "read_note"
                     },
                     {
-                        "text": "Не стоит туда возвращаться.",
-                        "next": "avoid"
+                        "text": "Закрыть ячейку",
+                        "next": "hello"
                     }
                 ]
             },
-
-            "sorry": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Ничего. Главное, что ты всё-таки здесь. Нам нужно многое обсудить.",
+            "read_note": {
+                "speaker": "Записка",
+                "sprite": "locker.png",
+                "text": "Если ты это читаешь, значит, ты тоже застрял здесь. Замок на выходной двери старый и ненадёжный. Его можно нагреть спичкой, а затем поддеть ножом. Не пытайся использовать ключ — он всё равно не подходит.",
+                "next": "note_end"
+            },
+            "note_end": {
+                "speaker": "Шкафчик",
+                "sprite": "locker.png",
+                "text": "",
                 "choices": [
                     {
-                        "text": "Я тебя слушаю.",
-                        "next": "investigate"
-                    },
-                    {
-                        "text": "Может, сначала прогуляемся?",
-                        "next": "search"
+                        "text": "Положить записку обратно",
+                        "next": "hello",
+                        "set_flags": ["found_lock_note"]
                     }
                 ]
-            },
-
-            "call": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Телефон не работал. Связь пропала ещё днём.",
-                "choices": [
-                    {
-                        "text": "Тогда проверим связь позже.",
-                        "next": "investigate"
-                    },
-                    {
-                        "text": "Это становится всё страннее.",
-                        "next": "search"
-                    }
-                ]
-            },
-
-            "sound": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Будто кто-то звал меня по имени. Но когда я обернулась, там никого не было.",
-                "choices": [
-                    {
-                        "text": "Пойдём проверим.",
-                        "next": "investigate"
-                    },
-                    {
-                        "text": "Лучше держаться подальше.",
-                        "next": "avoid"
-                    }
-                ]
-            },
-
-            "avoid": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Наверное, ты прав. Не хочу рисковать без причины.",
-                "choices": [
-                    {
-                        "text": "Поищем кого-нибудь поблизости.",
-                        "next": "search"
-                    },
-                    {
-                        "text": "Осмотрим улицу.",
-                        "next": "investigate"
-                    }
-                ]
-            },
-
-            "investigate": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Хорошо. Давай начнём с ближайшего здания. Только не отходи далеко.",
-                "next": "end_investigate"
-            },
-
-            "search": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Согласна. Возможно, кто-нибудь сможет объяснить, что здесь произошло.",
-                "next": "end_search"
-            },
-
-            "end_investigate": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Тогда идём. Кажется, впереди горит свет...",
+            }
+        }
+    },
+    "door_need_match": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Дверь",
+                "sprite": "door_01.png",
+                "text": "Замок выглядит старым, но его не получится открыть голыми руками. Нужно что-то, чем можно нагреть металл.",
                 "next": null
-            },
+            }
+        }
+    },
 
-            "end_search": {
-                "speaker": "Лина",
-                "sprite": "official_illust_teto_new.png",
-                "text": "Пойдём. Надеюсь, мы найдём хоть кого-нибудь.",
-                "next": null,
-                "choices": [
-                    {
-                        "text": "Спасибо!",
-                        "next": null,
-                        "give_items": ["door_key"]
-                    }
-                ]
+    "door_need_knife": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Дверь",
+                "sprite": "door_01.png",
+                "text": "Замок нагрет, но теперь нужно чем-то поддеть его механизм.",
+                "next": null
+            }
+        }
+    },
+
+    "door_need_note": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Дверь",
+                "sprite": "door_01.png",
+                "text": "Замок выглядит ненадёжным, но ты пока не знаешь, как его открыть.",
+                "next": null
+            }
+        }
+    },
+
+    "door_locked": {
+        "start": "start",
+        "nodes": {
+            "start": {
+                "speaker": "Дверь",
+                "sprite": "door_01.png",
+                "text": "Дверь заперта.",
+                "next": null
             }
         }
     }
