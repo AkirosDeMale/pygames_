@@ -352,6 +352,7 @@ class Interface:
         screen.blit(scaled, (x, y))
 
     def handle_click(self, position, dialogue_manager):
+        self.using_controller = False
         node = dialogue_manager.get_current()
 
         if not node:

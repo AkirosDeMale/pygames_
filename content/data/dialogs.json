@@ -172,7 +172,14 @@
                 "speaker": "Лина",
                 "sprite": "official_illust_teto_new.png",
                 "text": "Пойдём. Надеюсь, мы найдём хоть кого-нибудь.",
-                "next": null
+                "next": null,
+                "choices": [
+                    {
+                        "text": "Спасибо!",
+                        "next": null,
+                        "give_items": ["door_key"]
+                    }
+                ]
             }
         }
     }

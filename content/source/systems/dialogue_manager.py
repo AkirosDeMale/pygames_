@@ -1,6 +1,6 @@
 
 import json
-
+from systems.game_state import game_state
 
 class DialogueManager:
     def __init__(self, path):
@@ -23,6 +23,7 @@ class DialogueManager:
 
         return self.active_dialog["nodes"].get(self.current_node)
 
+    
     def choose(self, index):
         node = self.get_current()
 
@@ -35,12 +36,25 @@ class DialogueManager:
             if not 0 <= index < len(choices):
                 return
 
-            self.current_node = choices[index]["next"]
+            choice = choices[index]
+
+            for item in choice.get("give_items", []):
+                game_state.give_item(item)
+
+            for flag in choice.get("set_flags", []):
+                game_state.set_flag(flag)
+
+            for item in choice.get("remove_items", []):
+                game_state.remove_item(item)
+
+            self.current_node = choice.get("next")
+
         else:
             self.current_node = node.get("next")
 
         if self.current_node is None:
             self.active_dialog = None
+
 
     def close(self):
         self.active_dialog = None

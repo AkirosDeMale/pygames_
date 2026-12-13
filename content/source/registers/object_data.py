@@ -13,14 +13,18 @@ class GameObject:
         object_type="object",
         interaction=None,
         size=None,
-        is_collide=False
+        is_collide=False,
+        required_item=None,
+        target_scene=None
     ):
         self.id = object_id
         self.name = name
         self.type = object_type
         self.interaction = interaction
         self.is_collide = bool(is_collide)
-
+        self.required_item = required_item
+        self.target_scene = target_scene
+        
         self.sprite = None
 
         if sprite_path:

@@ -1,0 +1,8 @@
+
+{
+    "id": "next_level",
+    "background": "content/material/bg/bg_02.jfif",
+    "spawn": [100, 400],
+    "objects": [
+    ]
+}

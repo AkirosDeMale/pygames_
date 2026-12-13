@@ -35,7 +35,9 @@ class SceneManager:
                 object_type=item.get("type", "object"),
                 interaction=item.get("interaction"),
                 size=item["rect"][2:4],
-                is_collide=collide
+                is_collide=collide,
+                required_item=item.get("required_item"),
+                target_scene=item.get("target_scene")
             )
             #scene.add_object(obj)
 

@@ -36,7 +36,7 @@ for i in range(pygame.joystick.get_count()):
 
 scene_manager = SceneManager("content/data/scenes")
 dialogue_manager = DialogueManager("content/data/dialogs.json")
-interaction_manager = InteractionManager(dialogue_manager)
+interaction_manager = InteractionManager(dialogue_manager, scene_manager)#InteractionManager(dialogue_manager)
 
 interface = Interface()
 settings_menu = SettingsMenu()
@@ -72,6 +72,11 @@ while running:
     dt = clock.tick(FPS) / 1000
     active_joystick = joysticks[0] if joysticks else None
 
+    interaction_manager.update(scene)
+
+    if scene_manager.current_scene is not scene:
+        scene = scene_manager.current_scene
+        
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False

@@ -21,6 +21,17 @@
             "interaction": "desk_intro",
             "sprite_path": "ui/fa32/file-text.png",
             "is_collide": true
+        },
+        {
+            "id": "exit_door",
+            "name": "Выход",
+            "type": "door",
+            "rect": [650, 250, 100, 250],
+            "sprite_path": "ui/fa32/align-justify.png",
+            "interaction": "door_locked",
+            "required_item": "door_key",
+            "target_scene": "next_level",
+            "is_collide": true
         }
     ]
 }
