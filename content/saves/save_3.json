@@ -1,0 +1,21 @@
+{
+    "name": "Сохранение 3",
+    "created": "2026-12-13T22:45:54",
+    "scene": "freedom",
+    "player": {
+        "x": 957.3600392887116,
+        "y": 712.4962607965497
+    },
+    "inventory": [
+        "knife",
+        "insulating_tape",
+        "old_key",
+        "match"
+    ],
+    "flags": [
+        "power_restored",
+        "cable_repaired",
+        "found_lock_note",
+        "read_maintenance_note"
+    ]
+}

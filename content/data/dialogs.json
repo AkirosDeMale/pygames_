@@ -360,26 +360,37 @@
             "start": {
                 "speaker": "Вы",
                 "sprite": "door_01.png",
-                "text": "Дверь открыта. Впереди виден дневной свет. После всего пережитого трудно поверить, что это действительно конец.",
-                "next": "outside"
-            },
-            "outside": {
-                "speaker": "Вы",
-                "sprite": "door_01.png",
-                "text": "Свежий воздух. Небо. Свобода...",
-                "choices": [
-                    {
-                        "text": "Выйти наружу",
-                        "next": "end",
-                        "set_flags": ["game_completed"]
-                    }
-                ]
+                "text": "Дверь - конец.",
+                "next": "end"
             },
             "end": {
-                "speaker": "Система",
+                "speaker": "",
                 "sprite": "door_01.png",
                 "text": "ИСТОРИЯ ЗАВЕРШЕНА. СПАСИБО ЗА ИГРУ.",
                 "next": null
+            }
+        }
+    },
+    "kasane_teto": {
+        "start": "open1",
+        "nodes": {
+
+            "open1": {
+                "speaker": "Касане Тето",
+                "sprite": "pearto.jpg",
+                "text": "*Касане Тето - что-то на франзуском*.",
+                "next": "take_match"
+            },
+            "take_match": {
+                "speaker": "Касане Тето",
+                "sprite": "pearto.jpg",
+                "text": "",
+                "choices": [
+                    {
+                        "text": "Оставить",
+                        "next": null
+                    }
+                ]
             }
         }
     }

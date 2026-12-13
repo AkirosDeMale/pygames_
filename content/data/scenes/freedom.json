@@ -21,6 +21,15 @@
             "sprite_path": "door_01.png",
             "interaction": "freedom_ending",
             "is_collide": false
+        },
+        {
+            "id": "kasane_teto",
+            "name": "Касане Тето",
+            "type": "npc",
+            "rect": [1250, 450, 200, 300],
+            "sprite_path": "official_illust_teto_new.png",
+            "interaction": "kasane_teto",
+            "is_collide": false
         }
     ]
 }
