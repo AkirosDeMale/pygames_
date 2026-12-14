@@ -366,8 +366,13 @@ while running:
             elif event.button == 1:
                 pass
 
-            elif event.button == 7:
-                settings_menu.opened = True
+            elif event.button == 11:
+                print("Start нажата")
+                main_menu.opened = True
+                main_menu.page = "main"
+                main_menu.selected_index = 0
+                pygame.mouse.set_visible(True)
+                    
 
         if event.type == pygame.JOYDEVICEADDED:
             joystick = pygame.joystick.Joystick(event.device_index)

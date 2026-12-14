@@ -5,13 +5,23 @@
     "spawn": [100, 400],
     "objects": [
         {
+            "id": "wallblock",
+            "name": "т",
+            "type": "object",
+            "rect": [0, 0, 10000, 250],
+            "sprite_path": "empty.png",
+            "interaction": "",
+            "is_collide": true
+        },
+
+        {
             "id": "locker",
             "name": "Шкафчик",
             "type": "object",
             "rect": [450, 300, 250, 300],
             "interaction": "locker_intract_lvl1",
             "sprite_path": "locker.png",
-            "is_collide": false
+            "is_collide": true
         },
         {
             "id": "exit_door",
